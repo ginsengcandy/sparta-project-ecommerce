@@ -1,17 +1,15 @@
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+//Main의 R&R
+//프로그램 진입점
+//CommerceSystem 인스턴스 생성
+//사용자 메뉴 출력 및 입력 처리
+//입력값을 CommerceSystem에 전달
 
 public class Main {
     public static void main(String[] args) {
-        System.out.println("코팡에 오신 것을 환영합니다!");
-
-        //상품 리스트 생성
-        //상품 객체 생성
-        //리스트에 담기
-        //상품 목록 출력
-        //옵션 출력
-        //사용자 입력 받기
+        //CommerceSystem으로 전달하는 입력값에 따라 (카테고리 1~4번, 0번 종료) 달라지도록
         CommerceSystem comSystem = new CommerceSystem();
         comSystem.start();
     }
