@@ -1,4 +1,9 @@
+//순수 데이터 객체
 //개별 상품 정보 관리
+//Getter & Setter를 통한 정보 제공/수정
+//재고 증감 메서드
+//상품 정보 유효성 검증(setter에서)
+
 public class Product{
     //예시 코드 : new Product("Galaxy S24", 1200000, "최신 스마트폰", 50)
     private String category;

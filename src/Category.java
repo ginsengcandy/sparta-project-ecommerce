@@ -1,5 +1,11 @@
 import java.util.ArrayList;
-import  java.util.List;
+import java.util.List;
+import java.util.Scanner;
+//상품 그룹 관리자
+//카테고리 정보 관리
+//해당 카테고리 내 상품 관리(추가, 삭제, 수정, 조회)
+//카테고리별 상품 검색
+//카테고리별 통계 (상품 수, 평균 가격 등)
 
 //Product 클래스를 관리하는 클래스
 public class Category {
@@ -27,16 +33,13 @@ public class Category {
     public void removeProduct(List<Product> list, String productName) {
         list.removeIf(p -> p.getProductName().equals(productName));
     }
-    public List<Product> getAllProducts(List<Product> list) {
-        return new ArrayList<>(list);
-    }
 
     public void getAllCategories(){
-        System.out.println("Categories");
         System.out.println("1. 전자제품");
         System.out.println("2. 식품");
         System.out.println("3. 반려동물");
         System.out.println("4. 화장품");
+        System.out.println("0. 프로그램 종료");
     }
 
     public void categoryChoice(int option){
@@ -68,6 +71,6 @@ public class Category {
                 System.out.println("잘못된 입력입니다.");
                 break;
         }
+        System.out.println("0 - 뒤로가기");
     }
-
 }
