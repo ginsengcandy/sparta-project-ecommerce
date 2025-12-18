@@ -1,131 +1,70 @@
 import java.util.ArrayList;
+import java.util.InputMismatchException;
 import java.util.List;
 import java.util.Scanner;
 //전체 시스템 초기화
 //카테고리, 고객 리스트 관리 : List<Category>, List<Customer>
-//카테고리 객체를 생성하긴 하지만, 멤버로 가지고 있을 필요는 없다. 생성하고 필요한 함수에 전달해주기만 하면 된다.
+//외부(Main)에서 만들어진 고객 정보, 제품 및 이를 감싸고 있는 카테고리 정보의 생성 과정을 알 필요가 없어야 한다(의존성 주입, 책임 분리 원칙)
 //커머스 플랫폼의 상품을 관리하고 사용자 입력을 처리하는 클래스입니다.
 //`Product`를 관리하는 리스트가 필드로 존재합니다.
 //`main` 함수에서 관리하던 입력과 반복문 로직은 이제 `start` 함수를 만들어 관리합니다.
 //`List<Product> products` 는 `CommerceSystem` 클래스 생성자를 통해 값을 할당합니다.
-//  `CommerceSystem` 객체를 생성하고 사용하는 `main` 함수에서 객체를 생성할 때 값을 넘겨줍니다.
+//  `CommerceSystem` 객체를 생성하고 사용하는 `main` 함수에서 객체를 생성할 때 값을 넘겨줍니다. -> 데이터는 외부(main)에서 만들어서 넣어주자.
 public class CommerceSystem {
-    private Category electronics;
-    private Category garments;
-    private Category foods;
-    Customer customer1;
-
-    public CommerceSystem() {
-        //카테고리 객체 생성
-        electronics = new Category("Electronics");
-        garments = new Category("Garments");
-        foods = new Category("Food");
-        //카테고리 내 리스트에 상품 등록
-        electronics.addProduct(new Product("GeForce RTX 5090",
-                3_690_000, "지구 최강 그래픽카드", 3));
-        electronics.addProduct(new Product("GeForce RTX 5080",
-                1_890_000, "상급자용 그래픽카드", 10));
-        electronics.addProduct(new Product("GeForce RTX 5070 Ti",
-                1_390_000, "중상급자용 그래픽카드", 15));
-        garments.addProduct(new Product("버버리 롱 헤링본 울 트렌치코트",
-                5_050_000, "보온성과 고급스러움을 동시에", 7));
-        garments.addProduct(new Product( "버버리 미드 렝스 캐시미어 트렌치코트",
-                5_960_000, "극강의 부드러움과 우아한 광택", 6));
-        garments.addProduct(new Product( "버버리 울 테일러드 코트",
-                3_750_000, "비즈니스 룩부터 격식 있는 자리에 모두 어울리는 정석적인 코트", 5));
-        foods.addProduct(new Product("알마스 캐비어 30g",
-                300_000, "세계에서 가장 비싼 음식", 6));
-        foods.addProduct(new Product( "얼바니 화이트 알바 트러플",
-                220_000, "최고급 이탈리안 트러플", 3));
-        foods.addProduct(new Product("루지에 통 오리 푸아그라 180g",
-                165_000, "프랑스의 대표적인 프리미엄 푸아그라 브랜드", 3));
-        //고객 객체 생성
-        customer1 = new Customer("Paul", "abcabc@gmail.com", 1);
+    List<Category> categoryList;
+    public CommerceSystem(List<Category> categoryList) {
+        this.categoryList = categoryList;
     }
     public void start() {
+        Scanner userChoice = new  Scanner(System.in); //start 함수가 종료될때까지 해당 객체 재사용
         while (true) {
             System.out.println("[실시간 커머스 플랫폼 메인]");
+            printCategory(categoryList);
             //사용자 입력 받기
-            boolean proceed = selectCategory();
+            boolean proceed = selectCategory(userChoice);
             if(!proceed)
                 break;
         }
     }
-    public boolean selectCategory(){
-        while(true) {
-            try {
-                //카테고리 리스트 출력
-                Category.printCategoryList();
-                //사용자 입력 대기
-                System.out.println("원하시는 메뉴를 선택해주세요.");
-                Scanner scanner = new Scanner(System.in);
-                int categoryInput = scanner.nextInt();
-                //종료 조건
-                if(categoryInput == 0){
-                    System.out.println("프로그램을 종료합니다");
-                    return false;
+    public void printCategory(List<Category> categoryList) {
+        System.out.println("카테고리 또는 메뉴를 선택하세요");
+        int i = 1;
+        for(Category category:categoryList){
+            System.out.println(i++ + ". " + category.getName());
+        }
+        System.out.println("0. 뒤로가기");
+    }
+    public boolean selectCategory(Scanner userChoice) {
+        //입력값을 받고 값에 따라 다른 기능을 호출
+        //입력값 == 0 : 종료
+        //0 < 입력값 <= 카테고리 길이 : 카테고리 소환
+        //카테고리 길이 < 입력값 <= 카테고리 길이 + 장바구니 관련 메뉴(우선 2로 지정) : 장바구니 관련 메뉴 실행
+        try {
+            int categoryChoice = userChoice.nextInt(); //0 또는 양의 정수만 categoryChoice로 넘어가도록 강제
+            if (categoryChoice == 0) {
+                System.out.println("커머스 플랫폼을 종료합니다.");
+                return false; //종료 조건
+            } else if (1 <= categoryChoice && categoryChoice <= categoryList.size()) { //카테고리 선택 및 상품 출력
+                while (true) {
+                    Category chosenCategory = categoryList.get(categoryChoice - 1);
+                    chosenCategory.printCategory(); //선택한 카테고리의 상품목록 출력
+                    boolean proceed = chosenCategory.selectProduct(userChoice);
+                    if (!proceed)
+                        break;
                 }
-                //예외값
-                if(categoryInput < 1 || categoryInput > Category.getCategoryCount()){
-                    throw new IllegalArgumentException();
-                }
-                //정상값
-                switch(categoryInput){
-                    case 1:
-                        while(true){
-                            electronics.printCategory();
-                            try{
-                                //제품 선택받기
-                                int productInput =  scanner.nextInt();
-                                //이전으로 돌아가기
-                                if(productInput == 0)
-                                    return true;
-                                if(productInput < 1 || productInput > electronics.getProductCount()) throw new IllegalArgumentException();
-                                //정상값 (카테고리 클래스에 접근하여 제품 정보 출력)
-                                System.out.println("선택한 상품 " + electronics.getProduct(productInput-1));
-                                return true;
-                            } catch (IllegalArgumentException e) {
-                                System.out.println("잘못된 입력입니다.");
-                            }
-                        }
-                    case 2:
-                        while(true){
-                            garments.printCategory();
-                            try{
-                                //제품 선택받기
-                                int productInput =  scanner.nextInt();
-                                //이전으로 돌아가기
-                                if(productInput == 0)
-                                    return true;
-                                if(productInput < 1 || productInput > garments.getProductCount()) throw new IllegalArgumentException();
-                                //정상값 (카테고리 클래스에 접근하여 제품 정보 출력)
-                                System.out.println("선택한 상품 " + garments.getProduct(productInput-1));
-                                return true;
-                            } catch (IllegalArgumentException e) {
-                                System.out.println("잘못된 입력입니다.");
-                            }
-                        }
-                    case 3:
-                        while(true){
-                            foods.printCategory();
-                            try{
-                                //제품 선택받기
-                                int productInput =  scanner.nextInt();
-                                //이전으로 돌아가기
-                                if(productInput == 0)
-                                    return true;
-                                if(productInput < 1 || productInput > foods.getProductCount()) throw new IllegalArgumentException();
-                                //정상값 (카테고리 클래스에 접근하여 제품 정보 출력)
-                                System.out.println("선택한 상품 " + foods.getProduct(productInput-1));
-                                return true;
-                            } catch (Exception e) {
-                                System.out.println("잘못된 입력입니다.");
-                            }
-                        }
-                }
-            } catch (Exception e) {
-                System.out.println("잘못된 입력입니다.");
+                return true;
+            } else if (categoryList.size() < categoryChoice && categoryChoice<= categoryList.size() + 2) {
+                //장바구니가 비어있는지 확인하고 비어있으면 예외 발생, 비어있지 않으면 장바구니 관련 메서드를 실행하는 메서드
+                System.out.println("장바구니 기능은 준비중입니다.");
+                return true;
+            } else {
+                System.out.println("범위를 벗어난 입력입니다.");
+                return true;
             }
+        } catch (InputMismatchException e) {
+            System.out.println("정수를 입력해주시기 바랍니다.");
+            userChoice.nextLine(); //버퍼 초기화
+            return true;
         }
     }
 }
