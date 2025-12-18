@@ -40,11 +40,12 @@ public class Category {
         return productList.size();
     }
     public void printCategory(){
+        System.out.println("제품 또는 메뉴를 선택하세요");
         int i = 1;
         for(Product product:productList){
             System.out.println(i++ + ". " + product);
         }
-        System.out.println("제품 또는 메뉴를 선택하세요");
+        System.out.println("0. 뒤로가기");
     }
     //클래스 메서드
     public static int getCategorySize() {

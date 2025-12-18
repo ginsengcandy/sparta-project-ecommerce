@@ -78,7 +78,7 @@ public class CommerceSystem {
                                 int productInput =  scanner.nextInt();
                                 //이전으로 돌아가기
                                 if(productInput == 0)
-                                    break;
+                                    return true;
                                 if(productInput < 1 || productInput > electronics.getProductCount()) throw new IllegalArgumentException();
                                 //정상값 (카테고리 클래스에 접근하여 제품 정보 출력)
                                 System.out.println("선택한 상품 " + electronics.getProduct(productInput-1));
@@ -95,7 +95,7 @@ public class CommerceSystem {
                                 int productInput =  scanner.nextInt();
                                 //이전으로 돌아가기
                                 if(productInput == 0)
-                                    break;
+                                    return true;
                                 if(productInput < 1 || productInput > garments.getProductCount()) throw new IllegalArgumentException();
                                 //정상값 (카테고리 클래스에 접근하여 제품 정보 출력)
                                 System.out.println("선택한 상품 " + garments.getProduct(productInput-1));
@@ -112,7 +112,7 @@ public class CommerceSystem {
                                 int productInput =  scanner.nextInt();
                                 //이전으로 돌아가기
                                 if(productInput == 0)
-                                    break;
+                                    return true;
                                 if(productInput < 1 || productInput > foods.getProductCount()) throw new IllegalArgumentException();
                                 //정상값 (카테고리 클래스에 접근하여 제품 정보 출력)
                                 System.out.println("선택한 상품 " + foods.getProduct(productInput-1));
