@@ -3,6 +3,8 @@
 //Getter & Setter를 통한 정보 제공/수정
 //재고 증감 메서드
 //상품 정보 유효성 검증(setter에서)
+//설명 : 개별 상품을 관리하는 클래스입니다. 현재는 전자제품만 관리합니다.
+//클래스는 `상품명`, `가격`, `설명`, `재고수량` 필드를 갖습니다.
 
 public class Product{
     //속성
@@ -23,34 +25,18 @@ public class Product{
     public String getCategory(){
         return category;
     }
-    public void setCategory(String newCategory){
-        this.category = newCategory;
-    }
     public String getProductName() {
         return productName;
     }
-    public void setProductName(String productName) {
-        this.productName = productName;
-    }
     public int getPrice() {
         return price;
-    }
-    public void setPrice(int price) {
-        this.price = price;
     }
     public String getDescription() {
 
         return description;
     }
-    public void setDescription(String description) {
-
-        this.description = description;
-    }
     public int getInventory() {
         return inventory;
-    }
-    public void setInventory(int inventory) {
-        this.inventory = inventory;
     }
     @Override
     public String toString() {

@@ -1,11 +1,9 @@
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
-//Main의 R&R
 //프로그램 진입점
-//CommerceSystem 인스턴스 생성
-//사용자 메뉴 출력 및 입력 처리
-//입력값을 CommerceSystem에 전달
+//비즈니스 로직 처리
+//Category, Customer, Product 정의는 짧게
 
 public class Main {
     public static void main(String[] args) {

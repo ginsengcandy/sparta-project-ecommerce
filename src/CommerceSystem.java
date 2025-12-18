@@ -1,13 +1,14 @@
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
-//CommerceSystem R&R
-//컨트롤러 & 파사드
 //전체 시스템 초기화
 //카테고리, 고객 리스트 관리 : List<Category>, List<Customer>
-//고객 전체 관리
-//카테고리 간 상품 검색 기능
-//전체 상품 통계 (총 상품 수, 전체 카테고리 목록 등)
+//카테고리 객체를 생성하긴 하지만, 멤버로 가지고 있을 필요는 없다. 생성하고 필요한 함수에 전달해주기만 하면 된다.
+//커머스 플랫폼의 상품을 관리하고 사용자 입력을 처리하는 클래스입니다.
+//`Product`를 관리하는 리스트가 필드로 존재합니다.
+//`main` 함수에서 관리하던 입력과 반복문 로직은 이제 `start` 함수를 만들어 관리합니다.
+//`List<Product> products` 는 `CommerceSystem` 클래스 생성자를 통해 값을 할당합니다.
+//  `CommerceSystem` 객체를 생성하고 사용하는 `main` 함수에서 객체를 생성할 때 값을 넘겨줍니다.
 public class CommerceSystem {
     private Category electronics;
     private Category garments;
@@ -117,12 +118,12 @@ public class CommerceSystem {
                                 //정상값 (카테고리 클래스에 접근하여 제품 정보 출력)
                                 System.out.println("선택한 상품 " + foods.getProduct(productInput-1));
                                 return true;
-                            } catch (IllegalArgumentException e) {
+                            } catch (Exception e) {
                                 System.out.println("잘못된 입력입니다.");
                             }
                         }
                 }
-            } catch (IllegalArgumentException e) {
+            } catch (Exception e) {
                 System.out.println("잘못된 입력입니다.");
             }
         }
