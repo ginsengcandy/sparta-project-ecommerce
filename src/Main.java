@@ -5,8 +5,10 @@ import java.util.Scanner;
 //Main CommerceSystem 객체에 전달하는 데이터
 //1. 카테고리리스트(각 제품 카테고리 포함, 각 제품 카테고리는 각 제품 정보 포함)
 //2. 사용자 정보(고객 또는 관리자) - 추후 로그인시스템 클래스로 구현 (LoginSystem)
+//3. 카트 - 빈 리스트 List<Product> 전달
 public class Main {
     public static void main(String[] args) {
+        //상품 객체 생성 및 제네릭 리스트에 포장
         List<Product> electronics = List.of(
                 new Product("GeForce RTX 5090",3_690_000, "지구 최강 그래픽카드", 3),
                 new Product("GeForce RTX 5080", 1_890_000, "상급자용 그래픽카드", 10),
@@ -30,7 +32,10 @@ public class Main {
         List<Category> categoryList = List.of(category1, category2, category3);
         //고객 객체 생성
         Customer customer1 = new Customer("Paul", "abcabc@gmail.com", 1);
-        CommerceSystem comSystem = new CommerceSystem(categoryList);
+        //카트 객체 생성 및 주입
+        List<Product> cart = new ArrayList<>();
+        //카테고리, 제품, 카트 객체 주입 및 생성자 실행
+        CommerceSystem comSystem = new CommerceSystem(customer1, categoryList, cart);
         comSystem.start();
     }
 }

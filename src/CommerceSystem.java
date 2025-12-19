@@ -11,14 +11,23 @@ import java.util.Scanner;
 //`List<Product> products` 는 `CommerceSystem` 클래스 생성자를 통해 값을 할당합니다.
 //  `CommerceSystem` 객체를 생성하고 사용하는 `main` 함수에서 객체를 생성할 때 값을 넘겨줍니다. -> 데이터는 외부(main)에서 만들어서 넣어주자.
 public class CommerceSystem {
-    List<Category> categoryList;
-    public CommerceSystem(List<Category> categoryList) {
+    private Customer customer;
+    private List<Category> categoryList;
+    private List<Product> cart;
+    public CommerceSystem(Customer customer, List<Category> categoryList, List<Product> cart) {
+        this.customer = customer;
         this.categoryList = categoryList;
+        this.cart = cart;
     }
     public void start() {
         Scanner userChoice = new  Scanner(System.in); //start 함수가 종료될때까지 해당 객체 재사용
         while (true) {
             System.out.println("[실시간 커머스 플랫폼 메인]");
+
+            //customer.displayInfo(); - 이름과 함께 환영 메시지 및 고객 등급 출력
+            System.out.println("환영합니다, " + customer.getName() + "님.");
+            System.out.println("현재 등급 : " + customer.getRank());
+
             printCategory(categoryList);
             //사용자 입력 받기
             boolean proceed = selectCategory(userChoice);
@@ -40,7 +49,7 @@ public class CommerceSystem {
         //0 < 입력값 <= 카테고리 길이 : 카테고리 소환
         //카테고리 길이 < 입력값 <= 카테고리 길이 + 장바구니 관련 메뉴(우선 2로 지정) : 장바구니 관련 메뉴 실행
         try {
-            int categoryChoice = userChoice.nextInt(); //0 또는 양의 정수만 categoryChoice로 넘어가도록 강제
+            int categoryChoice = userChoice.nextInt(); //InputMismatchException 발생 가능
             if (categoryChoice == 0) {
                 System.out.println("커머스 플랫폼을 종료합니다.");
                 return false; //종료 조건
@@ -55,9 +64,19 @@ public class CommerceSystem {
                 return true;
             } else if (categoryList.size() < categoryChoice && categoryChoice<= categoryList.size() + 2) {
                 //장바구니가 비어있는지 확인하고 비어있으면 예외 발생, 비어있지 않으면 장바구니 관련 메서드를 실행하는 메서드
-                System.out.println("장바구니 기능은 준비중입니다.");
+                switch(categoryChoice-categoryList.size()) {
+                    //장바구니 1번 메뉴 : 장바구니 확인
+                    case 1:
+                        checkOut(cart);
+                        break;
+                    case 2:
+                        cart.clear();
+                        System.out.println("장바구니가 초기화되었습니다.");
+                        break;
+                }
                 return true;
-            } else {
+            }
+            else {
                 System.out.println("범위를 벗어난 입력입니다.");
                 return true;
             }
@@ -66,5 +85,18 @@ public class CommerceSystem {
             userChoice.nextLine(); //버퍼 초기화
             return true;
         }
+    }
+    public void checkOut(List<Product> cart) {
+        System.out.println("[ 장바구니 내역 ]");
+        int i = 1;
+        int total = 0;
+        for(Product product:cart){
+            System.out.println(i + ". " + product);
+            i++;
+            total+=product.getPrice();
+        }
+        System.out.println("\n");
+        System.out.println("[ 총 주문 금액 ]");
+        System.out.printf("%,d원\n", total);
     }
 }
