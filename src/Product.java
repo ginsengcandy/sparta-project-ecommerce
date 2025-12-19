@@ -20,16 +20,13 @@ public class Product{
         this.inventory = inventory;
     }
     //기능
-    public String getProductName() {
+    public String getName() {
         return productName;
     }
     public int getPrice() {
         return price;
     }
-    public String getDescription() {
-
-        return description;
-    }
+    public String getDescription() { return description;}
     public int getInventory() {
         return inventory;
     }

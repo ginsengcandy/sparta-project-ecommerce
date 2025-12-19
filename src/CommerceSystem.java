@@ -25,8 +25,8 @@ public class CommerceSystem {
             System.out.println("[실시간 커머스 플랫폼 메인]");
 
             //customer.displayInfo(); - 이름과 함께 환영 메시지 및 고객 등급 출력
-            System.out.println("환영합니다, " + customer.getName() + "님.");
-            System.out.println("현재 등급 : " + customer.getRank());
+            System.out.print("환영합니다, " + customer.getName() + "님. ");
+            System.out.println("(현재 등급 : " + customer.getRank() + ")");
 
             printCategory(categoryList);
             //사용자 입력 받기
@@ -54,14 +54,47 @@ public class CommerceSystem {
                 System.out.println("커머스 플랫폼을 종료합니다.");
                 return false; //종료 조건
             } else if (1 <= categoryChoice && categoryChoice <= categoryList.size()) { //카테고리 선택 및 상품 출력
+                Category chosenCategory = categoryList.get(categoryChoice - 1);
                 while (true) {
-                    Category chosenCategory = categoryList.get(categoryChoice - 1);
                     chosenCategory.printCategory(); //선택한 카테고리의 상품목록 출력
-                    boolean proceed = chosenCategory.selectProduct(userChoice);
-                    if (!proceed)
-                        break;
+                    try{
+                        int productChoice = userChoice.nextInt();
+                        if (productChoice == 0) return false; //카테고리 선택 화면으로 이동
+                        else if(1 <= productChoice && productChoice <= chosenCategory.getProductCount()){
+                            Product chosenProduct = chosenCategory.getProductList().get(productChoice - 1);
+                            while(true){
+                                System.out.println("선택한 상품: " + chosenProduct+ "\n");
+                                System.out.println("위 상품을 장바구니에 추가하시겠습니까?");
+                                System.out.println("1. 확인" + "\t\t" + "2. 취소");
+                                try {
+                                    switch (userChoice.nextInt()) {
+                                        case 1:
+                                            cart.add(chosenProduct);
+                                            System.out.println(chosenProduct.getName() + "(이)가 장바구니에 추가되었습니다.");
+                                            break; //카테고리 선택 화면으로 재이동
+                                        case 2:
+                                            continue;//상품 선택 화면으로 재이동
+                                        default:
+                                            System.out.println("범위를 벗어난 입력입니다.");
+                                            continue; //상품 선택 화면으로 재이동
+                                    }
+                                } catch (InputMismatchException e) {
+                                    System.out.println("정수를 입력해주시기 바랍니다.");
+                                    userChoice.nextLine(); //버퍼 초기화
+                                    continue;
+                                }
+                                return true;
+                            }
+                        }
+                        else{
+                            System.out.println("상품 범위를 벗어났습니다."); //상품 선택 화면으로 다시 이동
+                        }
+                    } catch (InputMismatchException e){
+                        System.out.println("정수를 입력해주시기 바랍니다.");
+                        userChoice.nextLine(); //버퍼 초기화
+                        // 상품 선택 화면으로 재이동
+                    }
                 }
-                return true;
             } else if (categoryList.size() < categoryChoice && categoryChoice<= categoryList.size() + 2) {
                 //장바구니가 비어있는지 확인하고 비어있으면 예외 발생, 비어있지 않으면 장바구니 관련 메서드를 실행하는 메서드
                 switch(categoryChoice-categoryList.size()) {
@@ -95,8 +128,7 @@ public class CommerceSystem {
             i++;
             total+=product.getPrice();
         }
-        System.out.println("\n");
-        System.out.println("[ 총 주문 금액 ]");
+        System.out.println("\n[ 총 주문 금액 ]");
         System.out.printf("%,d원\n", total);
     }
 }
