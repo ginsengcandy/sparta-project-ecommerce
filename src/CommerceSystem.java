@@ -119,7 +119,8 @@ public class CommerceSystem {
             return true;
         }
     }
-    public void checkOut(List<Product> cart) {
+    public boolean checkOut(List<Product> cart) {
+        Scanner userChoice = new  Scanner(System.in);
         System.out.println("[ 장바구니 내역 ]");
         int i = 1;
         int total = 0;
@@ -130,5 +131,22 @@ public class CommerceSystem {
         }
         System.out.println("\n[ 총 주문 금액 ]");
         System.out.printf("%,d원\n", total);
+        System.out.println("1. 주문 확정" + "\t" + "2. 메인으로 돌아가기");
+        switch(userChoice.nextInt()) {
+            case 1:
+                System.out.printf("주문이 완료되었습니다! 총 금액 : %,d원", total);
+                //재고 업데이트
+                for(Product product:cart){
+                    //카트에 있던 제품과 같은 제품을 categoryList 안에서 찾아서 재고숫자를 변경시켜줘야 함.
+                    for(Category category:categoryList){
+                        for(Product stock:category.getProductList()){
+                            if(product.getName().equals(stock.getName())){
+                                stock.ship(); //어라 이모양으로 코딩되면 안되는데
+                            }
+                        }
+                    }
+                    System.out.println(product.getName() + "재고가 " + product.getInventory() + "개 -> " + );
+                }
+        }
     }
 }

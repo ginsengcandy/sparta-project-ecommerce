@@ -30,6 +30,7 @@ public class Product{
     public int getInventory() {
         return inventory;
     }
+    public void ship() { inventory--; }
     @Override
     public String toString() {
         return "[상품 정보] " + "상품명 : " + productName + " | " +
