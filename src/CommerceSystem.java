@@ -29,11 +29,19 @@ public class CommerceSystem {
             System.out.println("(현재 등급 : " + customer.getRank() + ")");
 
             printCategory(categoryList);
+            if(!cart.isEmpty()) {
+                printCartMenu();
+            }
+
             //사용자 입력 받기
             boolean proceed = selectCategory(userChoice);
             if(!proceed)
                 break;
         }
+    }
+    public void printCartMenu() {
+        System.out.println("4. 장바구니 보기");
+        System.out.println("5. 장바구니 비우기");
     }
     public void printCategory(List<Category> categoryList) {
         System.out.println("카테고리 또는 메뉴를 선택하세요");
@@ -65,7 +73,7 @@ public class CommerceSystem {
                             while(true){
                                 System.out.println("선택한 상품: " + chosenProduct+ "\n");
                                 System.out.println("위 상품을 장바구니에 추가하시겠습니까?");
-                                System.out.println("1. 확인" + "\t\t" + "2. 취소");
+                                System.out.println("1. 확인" + "\t" + "2. 취소");
                                 try {
                                     switch (userChoice.nextInt()) {
                                         case 1:
@@ -96,7 +104,10 @@ public class CommerceSystem {
                     }
                 }
             } else if (categoryList.size() < categoryChoice && categoryChoice<= categoryList.size() + 2) {
-                //장바구니가 비어있는지 확인하고 비어있으면 예외 발생, 비어있지 않으면 장바구니 관련 메서드를 실행하는 메서드
+                if(cart.isEmpty()) {
+                    System.out.println("잘못된 입력입니다.");
+                    return true;
+                } //장바구니가 비어있는지 확인하고 비어있으면 예외 발생, 비어있지 않으면 장바구니 관련 메서드를 실행하는 메서드
                 switch(categoryChoice-categoryList.size()) {
                     //장바구니 1번 메뉴 : 장바구니 확인
                     case 1:
@@ -138,15 +149,18 @@ public class CommerceSystem {
                 //재고 업데이트
                 for(Product product:cart){
                     //카트에 있던 제품과 같은 제품을 categoryList 안에서 찾아서 재고숫자를 변경시켜줘야 함.
-                    for(Category category:categoryList){
-                        for(Product stock:category.getProductList()){
-                            if(product.getName().equals(stock.getName())){
-                                stock.ship(); //어라 이모양으로 코딩되면 안되는데
+                    for(Category category:categoryList){//카테고리들을 순회하면서
+                        for(Product stock:category.getProductList()){ //개별 품목들을 순회하면서
+                            if(product.getName().equals(stock.getName())){ //카트에 담은 물건과 이름이 동일한 게 있으면
+                                stock.shipInventory();
                             }
                         }
                     }
-                    System.out.println(product.getName() + "재고가 " + product.getInventory() + "개 -> " + );
+                    System.out.println(product.getName() + "재고가 " + (product.getInventory()+1) + "개 -> " + product.getInventory() + "개로 업데이트되었습니다.");
+                    return true;
                 }
+            default:
+                return true;
         }
     }
 }
